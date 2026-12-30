@@ -7,6 +7,7 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 
@@ -68,6 +69,14 @@ public final class UiKit {
 	}
 
 	public static void sound(SoundEvent event, float pitch) {
+		if (!Settings.get().soundEnabled) {
+			return;
+		}
+		mc().getSoundManager().play(PositionedSoundInstance.master(event, pitch));
+	}
+
+	/** Overload for sound constants that are registry references rather than plain sound events. */
+	public static void sound(RegistryEntry<SoundEvent> event, float pitch) {
 		if (!Settings.get().soundEnabled) {
 			return;
 		}
