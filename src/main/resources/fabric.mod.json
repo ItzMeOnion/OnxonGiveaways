@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "onxon-giveaways",
+	"version": "${version}",
+	"name": "Onxon's DonutSMP Giveaways",
+	"description": "A cinematic raffle wheel for DonutSMP giveaways, with /pay entry tracking.",
+	"authors": [
+		"Onxon"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.onxon.giveaways.OnxonGiveaways"
+		],
+		"client": [
+			"com.onxon.giveaways.client.OnxonGiveawaysClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
