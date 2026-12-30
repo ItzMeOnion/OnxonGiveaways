@@ -7,7 +7,6 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.sound.PositionedSoundInstance;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 
@@ -68,7 +67,7 @@ public final class UiKit {
 		mc().keyboard.setClipboard(text);
 	}
 
-	public static void sound(RegistryEntry<SoundEvent> event, float pitch) {
+	public static void sound(SoundEvent event, float pitch) {
 		if (!Settings.get().soundEnabled) {
 			return;
 		}
